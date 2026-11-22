@@ -68,8 +68,19 @@ if (file_exists(DOKU_TPLINC."/user/boxes.php")){ //user defined
 }
 //add box for QR Code of current page's URL (powered by <http://goqr.me/api/>)
 if (tpl_getConf("mnmlblog_qrcodebox")){
-    $_mnmlblog_boxes["qrcode"]["headline"] = $lang["mnmlblog_qrcodebox_qrcode"];
-    $_mnmlblog_boxes["qrcode"]["xhtml"]    = "<span class=\"qrcode\">".((cleanID(getID()) === "start") ? "<a href=\"http://".(($conf["lang"] !== "de") ? "goqr.me" : "goqr.me/de")."/\" target=\"_blank\">" : "")."<img src=\"".((!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] === "on") ? "https" : "http")."://api.qrserver.com/v1/create-qr-code/?data=".urlencode(wl(cleanID(getId()), false, true, "&"))."&#38;size=190x190&#38;margin=0&#38;bgcolor=ffffff\" alt=\"".hsc($lang["mnmlblog_qrcodebox_qrcode"])." ".hsc(tpl_pagetitle(null, true))." (".hsc($lang["mnmlblog_qrcodebox_genforcurrentpage"]).")\" title=\"".hsc($lang["mnmlblog_qrcodebox_urlofcurrentpage"])."\" />".((cleanID(getID()) === "start") ? "</a>" : "")."</span>";
+    $pageUrl = wl($ID, [], true, '&');
+    $qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?' . http_build_query([
+        'data' => $pageUrl, 'size' => '190x190', 'margin' => 0, 'bgcolor' => 'ffffff',
+    ], '', '&');
+    $qrImage = '<img src="' . hsc($qrUrl) . '" alt="' . hsc($lang['mnmlblog_qrcodebox_qrcode'] . ' ' . tpl_pagetitle(null, true))
+        . '" title="' . hsc($lang['mnmlblog_qrcodebox_urlofcurrentpage']) . '" />';
+    if ($ID === 'start') {
+        $qrImage = '<a href="https://goqr.me/' . ($conf['lang'] === 'de' ? 'de/' : '') . '" target="_blank" rel="noopener">' . $qrImage . '</a>';
+    }
+    $_mnmlblog_boxes['qrcode'] = [
+        'headline' => $lang['mnmlblog_qrcodebox_qrcode'],
+        'xhtml' => '<span class="qrcode">' . $qrImage . '</span>',
+    ];
 }
 
 

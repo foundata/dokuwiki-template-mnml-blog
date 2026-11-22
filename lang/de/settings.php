@@ -48,7 +48,7 @@ $lang["mnmlblog_search"]     = "Suchformular anzeigen?";
 $lang["mnmlblog_search_pos"] = "Falls ja, Suchformularposition";
 
 //qr code box
-$lang["mnmlblog_qrcodebox"] = "Box mit QR-Code der aktuellen Wiki-Seiten-URL anzeigen (für einfache Übertragung der URL auf Mobiltelefone)?";
+$lang["mnmlblog_qrcodebox"] = "QR-Code für die aktuelle Seite anzeigen? Der Browser der Besucher übermittelt die Seiten-URL an api.qrserver.com.";
 
 //other stuff
 $lang["mnmlblog_newpostform_location"]   = "Folgende wiki-Seite für '&lt;blog newform&gt;'-Formular verwenden:";
