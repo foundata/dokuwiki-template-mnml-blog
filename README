@@ -27,12 +27,13 @@
     purposes, but they are not tested or supported)!
 
     Third step:
-    The files in "lib/tpl/mnml-blog/blogtng-tpl" are a BlogTNG data
-    template [3]. Please copy these files into all used BlogTNG data template
-    dirs below "lib/plugins/blogtng/tpl".
-    Hint: By default, there is only "lib/plugins/blogtng/tpl/default". You may
-          overwrite the existing files in there (but remember: you have to do
-          this again on every BlogTNG-Update then!).
+    Create "lib/plugins/blogtng/tpl/mnml-blog/" by copying BlogTNG's
+    "tpl/default/" directory. Then copy the PHP files from this template's
+    "blogtng-tpl/" into that new directory. This supplies the mnml-blog
+    layout and keeps BlogTNG's remaining views, including tag search.
+    Choose "mnml-blog" as the blog for new posts. Set both "blog mnml-blog"
+    and "tpl mnml-blog" in the <blog list> configuration. Existing sites
+    with a customized blog directory can update the matching views there.
 
     Fourth step:
     Create a wiki <blog list> page where all posting shall appear. Then look

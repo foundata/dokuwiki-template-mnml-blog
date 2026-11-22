@@ -30,7 +30,9 @@
     $entry->tpl_created("%Y-%m-%d");
     echo "</a><a href=\"";
     $entry->tpl_link();
-    echo "\"> // ".$entry->entry["title"]."</a></h1>";
+    echo "\"> // ";
+    $entry->tpl_title();
+    echo "</a></h1>";
     //show entry
     $entry->tpl_entry(//included
                       true,
@@ -52,10 +54,7 @@
     <?php
     if ($entry->entry["commentstatus"] !== "disabled") {
         //show existing comments
-        if (!$entry->commenthelper){
-            $entry->commenthelper =& plugin_load("helper", "blogtng_comments");
-        }
-        if ($entry->commenthelper->get_count() >= 1){
+        if ($entry->getCommentHelper()->get_count() >= 1){
             echo "\n    <div class=\"level2\">\n        <h2 class=\"hspec\">".$entry->getLang("comments")."</h2>\n";
             $entry->tpl_comments($entry->entry["blog"]);
             echo "\n    </div>\n";

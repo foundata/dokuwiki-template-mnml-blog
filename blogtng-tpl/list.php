@@ -31,7 +31,9 @@
     $entry->tpl_created("%Y-%m-%d");
     echo "</a><a href=\"";
     $entry->tpl_link();
-    echo "\"> // ".$entry->entry["title"]."</a></h1>";
+    echo "\"> // ";
+    $entry->tpl_title();
+    echo "</a></h1>";
 
     //show entry
     $entry->tpl_entry(//included
@@ -46,7 +48,7 @@
     <div class="clearer"></div>
     <div class="blogtng_footer">
         <div class="level1">
-            <a href="<?php $entry->tpl_link("the__comments"); ?>" class="wikilink1 blogtng_commentlink"><?php $entry->tpl_commentcount($lang["0comments"], $lang["1comments"], $lang["Xcomments"]); //language comes from BlogTNG ?></a> |
+            <a href="<?php $entry->tpl_link("the__comments"); ?>" class="wikilink1 blogtng_commentlink"><?php $entry->tpl_commentcount($entry->getLang("0comments"), $entry->getLang("1comments"), $entry->getLang("Xcomments")); //language comes from BlogTNG ?></a> |
             <?php $entry->tpl_created("%Y-%m-%d"); ?>&#160;written&#160;by&#160;<?php $entry->tpl_author(); ?> |
             <a href="<?php $entry->tpl_link(); ?>" class="wikilink1 blogtng_permalink" title="<?php echo hsc($entry->entry["title"]); ?>">Permanentlink</a><br />
             <?php
