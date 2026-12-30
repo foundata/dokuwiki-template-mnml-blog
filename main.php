@@ -77,7 +77,7 @@ if (tpl_getConf("mnmlblog_qrcodebox")){
     $qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?' . http_build_query([
         'data' => $pageUrl, 'size' => '190x190', 'margin' => 0, 'bgcolor' => 'ffffff',
     ], '', '&');
-    $qrImage = '<img src="' . hsc($qrUrl) . '" alt="' . hsc($lang['mnmlblog_qrcodebox_qrcode'] . ' ' . tpl_pagetitle(null, true))
+    $qrImage = '<img src="' . hsc($qrUrl) . '" alt="' . hsc($lang['mnmlblog_qrcodebox_qrcode']) . ' ' . tpl_pagetitle(null, true)
         . '" title="' . hsc($lang['mnmlblog_qrcodebox_urlofcurrentpage']) . '" />';
     if ($ID === 'start') {
         $qrImage = '<a href="https://goqr.me/' . ($conf['lang'] === 'de' ? 'de/' : '') . '" target="_blank" rel="noopener">' . $qrImage . '</a>';
@@ -226,19 +226,13 @@ if (tpl_getConf("mnmlblog_loaduserjs") && file_exists(tpl_incdir()."user/user.js
     <div id="tmpl_header">
         <?php
         //include userdefined logo or show text-headline
-        echo "<a href=\"".DOKU_BASE."\" name=\"dokuwiki__top\" id=\"dokuwiki__top\" accesskey=\"h\"";
-        if (file_exists(DOKU_TPLINC."user/logo.png")){
-            //user defined PNG
-            echo "><img src=\"".DOKU_TPL."user/logo.png\" id=\"tmpl_header_logo_img\" alt=\"\"/></a>\n";
-        }elseif (file_exists(DOKU_TPLINC."user/logo.gif")){
-            //user defined GIF
-            echo "><img src=\"".DOKU_TPL."user/logo.gif\" id=\"tmpl_header_logo_img\" alt=\"\"/></a>\n";
-        }elseif (file_exists(DOKU_TPLINC."user/logo.jpg")){
-            //user defined JPG
-            echo "><img src=\"".DOKU_TPL."user/logo.jpg\" id=\"tmpl_header_logo_img\" alt=\"\"/></a>\n";
-        }else{
-            //default
-            echo " class=\"tmpl_header_logo_txt\">".hsc($conf["title"])."</a>\n";
+        $siteTitle = hsc(trim($conf['title']) !== '' ? $conf['title'] : $conf['start']);
+        $logo = tpl_getMediaFile(['user/logo.png', 'user/logo.gif', 'user/logo.jpg'], false, $logoInfo, false);
+        echo '<a href="' . hsc(DOKU_BASE) . '" name="dokuwiki__top" id="dokuwiki__top" accesskey="h"';
+        if ($logo) {
+            echo '><img src="' . hsc($logo) . '" id="tmpl_header_logo_img" alt="' . $siteTitle . '" /></a>' . "\n";
+        } else {
+            echo ' class="tmpl_header_logo_txt">' . $siteTitle . '</a>' . "\n";
         }
 
         //show header navigation?
