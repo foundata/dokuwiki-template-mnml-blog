@@ -270,6 +270,7 @@ if (tpl_getConf("mnmlblog_loaduserjs") && file_exists(tpl_incdir()."user/user.js
 
         <!-- start left col -->
         <div id="content"<?php echo (($ACT === "media") ? " class=\"mediamanagerfix\"" : ""); ?>>
+            <main id="dokuwiki__content">
             <div class="page">
 
 
@@ -278,13 +279,14 @@ if (tpl_getConf("mnmlblog_loaduserjs") && file_exists(tpl_incdir()."user/user.js
 //send already created content to get a faster page rendering on the client
 tpl_flush();
 //show page content
-tpl_content(false);
+tpl_content();
 ?>
 <!-- end rendered page content -->
 <div class="clearer"></div>
 
 
             </div>
+            </main>
         </div>
         <!-- end left col -->
         <?php
