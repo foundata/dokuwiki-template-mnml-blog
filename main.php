@@ -146,6 +146,21 @@ function _mnmlblog_renderBoxes($arr)
     return true;
 }
 
+// Keep the permission check, inclusion and placeholder on the same page.
+$includePage = static function ($setting) use ($lang) {
+    $page = cleanID(tpl_getConf($setting));
+    if ($page === '' || auth_quickaclcheck($page) < AUTH_READ) return;
+
+    $html = tpl_include_page($page, false);
+    if ($html === '' || $html === false) {
+        echo '[&#160;';
+        tpl_pagelink(':' . $page, $lang['mnmlblog_fillplaceholder'] . " ($page)");
+        echo '&#160;]<br />';
+    } else {
+        echo $html;
+    }
+};
+
 //workaround for the "jumping textarea" IE bug. CSS only fix not possible cause
 //some DokuWiki JavaScript is triggering this bug, too. See the following for
 //info:
@@ -209,18 +224,12 @@ if (tpl_getConf("mnmlblog_loaduserjs") && file_exists(tpl_incdir()."user/user.js
 </head>
 
 <body>
-<div id="pagewrap"<?php
-    if ($ACT !== "show" && //speed up: check most common action first
-        ($ACT === "admin" ||
-         $ACT === "conflict" ||
-         $ACT === "diff" ||
-         $ACT === "draft" ||
-         $ACT === "edit" ||
-         $ACT === "media" ||
-         $ACT === "preview" ||
-         $ACT === "save")){
-        echo " class=\"admin\"";
-    } ?>>
+<div id="pagewrap" class="<?php
+    // Keep the link wizard on the page wrapper even when search is in the header.
+    echo hsc(tpl_classes());
+    if (in_array($ACT, ['admin', 'conflict', 'diff', 'draft', 'edit', 'media', 'preview', 'save'], true)) {
+        echo ' admin';
+    } ?>">
 
     <!-- start header -->
     <div id="tmpl_header">
@@ -235,28 +244,15 @@ if (tpl_getConf("mnmlblog_loaduserjs") && file_exists(tpl_incdir()."user/user.js
             echo ' class="tmpl_header_logo_txt">' . $siteTitle . '</a>' . "\n";
         }
 
-        //show header navigation?
-        if (tpl_getConf("mnmlblog_headernav")){
+        $headerNavigation = tpl_getConf('mnmlblog_headernav');
+        $headerSearch = actionOK('search') && tpl_getConf('mnmlblog_search')
+            && tpl_getConf('mnmlblog_search_pos') === 'headernav';
+        if ($headerNavigation || $headerSearch) {
             echo "\n       <div id=\"tmpl_header_nav\">\n";
-            //we have to show a custom navigation
-            if (empty($conf["useacl"]) ||
-                auth_quickaclcheck(cleanID(tpl_getConf("mnmlblog_headernav_location")))){ //current user got access?
-                //get the rendered content of the defined wiki article to use as custom navigation
-                $interim = tpl_include_page(tpl_getConf("mnmlblog_headernav_location"), false);
-                if ($interim === "" ||
-                    $interim === false){
-                    //show creation/edit link if the defined page got no content
-                    echo "[&#160;";
-                    tpl_pagelink(tpl_getConf("mnmlblog_headernav_location"), hsc($lang["mnmlblog_fillplaceholder"]." (".tpl_getConf("mnmlblog_headernav_location").")"));
-                    echo "&#160;]<br />";
-                }else{
-                   //show the rendered page content
-                   echo $interim;
-                }
-            }
-            if (tpl_getConf("mnmlblog_search") &&
-                tpl_getConf("mnmlblog_search_pos") === "headernav"){
-                echo "\n            <div id=\"tmpl_header_nav_search\" class=\"dokuwiki\">\n";
+            if ($headerNavigation) $includePage('mnmlblog_headernav_location');
+            if ($headerSearch) {
+                echo "\n            <div id=\"tmpl_header_nav_search\">\n";
+                echo '<label class="a11y" for="qsearch__in">' . hsc($lang['mnmlblog_search']) . '</label>';
                 tpl_searchform();
                 echo "\n            </div>\n";
             }
@@ -269,7 +265,7 @@ if (tpl_getConf("mnmlblog_loaduserjs") && file_exists(tpl_incdir()."user/user.js
 
 
     <!-- start main content area -->
-    <div class="dokuwiki">
+    <div class="tmpl_body">
         <?php html_msgarea(); ?>
 
         <!-- start left col -->
@@ -302,32 +298,17 @@ tpl_content(false);
             //show sidebar navigation?
             if (tpl_getConf("mnmlblog_sidebarnav")){
                 echo "\n            <div class=\"sidebarnav\">\n";
-                //we have to show a custom navigation
-                if (empty($conf["useacl"]) ||
-                    auth_quickaclcheck(cleanID(tpl_getConf("mnmlblog_sidebarnav_location")))){ //current user got access?
-              //get the rendered content of the defined wiki article to use as custom navigation
-                    $interim = tpl_include_page(tpl_getConf("mnmlblog_sidebarnav_location"), false);
-                    if ($interim === "" ||
-                        $interim === false){
-                        //show creation/edit link if the defined page got no content
-                        echo "[&#160;";
-                        tpl_pagelink(tpl_getConf("mnmlblog_sidebarnav_location"), hsc($lang["mnmlblog_fillplaceholder"]." (".tpl_getConf("mnmlblog_sidebarnav_location").")"));
-                        echo "&#160;]<br />";
-                    }else{
-                       //show the rendered page content
-                       echo $interim;
-                    }
-                }
+                $includePage('mnmlblog_sidebarnav_location');
                 echo "            </div>\n";
             }
             ?>
 
 
             <?php
-            if (tpl_getConf("mnmlblog_search") &&
+            if (actionOK('search') && tpl_getConf("mnmlblog_search") &&
                 tpl_getConf("mnmlblog_search_pos") === "sidebar"){
                 echo  "\n            <div id=\"search\" class=\"sidebarbox\">\n"
-                     ."                <h5 class=\"hspec\">".hsc($lang["mnmlblog_search"])."</h5>\n"
+                     ."                <h5 class=\"hspec\"><label for=\"qsearch__in\">".hsc($lang["mnmlblog_search"])."</label></h5>\n"
                      ."                <div class=\"level1\">";
                 tpl_searchform();
                 echo "\n                </div>\n            </div>\n";
@@ -346,21 +327,7 @@ tpl_content(false);
                 if (tpl_getConf("mnmlblog_copyright_default")){
                     tpl_license(false);
                 }else{
-                    if (empty($conf["useacl"]) ||
-                        auth_quickaclcheck(cleanID(tpl_getConf("mnmlblog_copyright_location")))){ //current user got access?
-                        //get the rendered content of the defined wiki article to use as custom notice
-                        $interim = tpl_include_page(tpl_getConf("mnmlblog_copyright_location"), false);
-                        if ($interim === "" ||
-                            $interim === false){
-                            //show creation/edit link if the defined page got no content
-                            echo "[&#160;";
-                            tpl_pagelink(tpl_getConf("mnmlblog_copyright_location"), hsc($lang["mnmlblog_fillplaceholder"]." (".tpl_getConf("mnmlblog_copyright_location").")"));
-                            echo "&#160;]<br />";
-                        }else{
-                            //show the rendered page content
-                            echo $interim;
-                        }
-                    }
+                    $includePage('mnmlblog_copyright_location');
                 }
                 echo "\n            </div>\n\n";
             }

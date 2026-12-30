@@ -372,7 +372,10 @@ div.clearer {
  ******** Originally based on starter template's content.css       ************
  ******** Have a look at http://j.mp/eq8zSo for more information   ************
  ******************************************************************************/
-.dokuwiki {
+/* Keep the header at the browser's base size when .dokuwiki wraps the page. */
+.dokuwiki:not(#pagewrap),
+.tmpl_body,
+#tmpl_header_nav_search {
     font-size: 0.875em !important; /* 14px (base: 16px from browser) */
     line-height: 1.8em !important;
 }
@@ -603,6 +606,7 @@ div#pagewrap {
     display: block;
     padding: 15px 25px;
     background: 0 none;
+    border-bottom: 0 none !important;
 }
 #tmpl_header #tmpl_header_nav ul li.level1 a:hover {
     color: #fff;
