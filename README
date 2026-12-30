@@ -52,7 +52,10 @@
     See the BlogTNG plugin page [2] or my tutorial [4] for details.
 
     Update:
-    See the mnml-blog template website for instructions [5].
+    Extension Manager only updates the wiki template. Back up your installed
+    BlogTNG layout and merge the updated PHP files from "blogtng-tpl/" into
+    that layout. Keep the existing blog name and layout name so earlier posts
+    remain visible. See the mnml-blog template website for details [5].
 
     [1] <https://www.dokuwiki.org/template>
     [2] <https://www.dokuwiki.org/plugin:blogtng>
