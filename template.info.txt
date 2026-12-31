@@ -1,6 +1,6 @@
 base     mnml-blog
-author   ARSAVA
-email    dokuwiki@dev.arsava.com
+author   foundata
+email    office@foundata.com
 date     2026-11-22
 name     mnml-blog template
 desc     Clean and minimalist template, suitable for blogging with the BlogTNG plugin.

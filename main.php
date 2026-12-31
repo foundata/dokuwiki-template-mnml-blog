@@ -9,7 +9,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:mnml-blog
  * @link https://www.dokuwiki.org/devel:templates
  * @link https://www.dokuwiki.org/devel:coding_style
@@ -31,7 +31,7 @@ if (!defined("DOKU_INC")){
  * Stores the name the current client used to login
  *
  * @var string
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  */
 $loginname = "";
 if (!empty($conf["useacl"])){
@@ -103,7 +103,7 @@ if (tpl_getConf("mnmlblog_qrcodebox")){
  *          aware of XSS and stuff.
  *        - "headline" (optional)
  *          Headline to show above the box. Leave empty/do not set for none.
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link http://www.wikipedia.org/wiki/Nofollow
  * @link http://www.wikipedia.org/wiki/Cross-site_scripting
  * @link https://www.dokuwiki.org/devel:coding_style
