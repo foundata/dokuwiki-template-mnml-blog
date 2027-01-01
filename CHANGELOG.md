@@ -13,6 +13,13 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ## [Unreleased]
 
+### Changed
+
+- The example sidebar now uses "Sitemap". Thanks to
+  [araname](https://github.com/foundata/dokuwiki-template-mnml-blog/pull/1)
+  for this change and the updated Korean labels for search, new posts and
+  printing.
+
 ### Fixed
 
 - BlogTNG displays post titles, comment counts and recent comment links again.
