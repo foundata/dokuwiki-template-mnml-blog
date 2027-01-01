@@ -26,9 +26,11 @@
     To hide the box, disable mnmlblog_qrcodebox in Configuration Manager.
 
     First step:
-    The basic installation works as described [1] on DokuWiki.org. Extract the
-    downloaded archive into your DokuWiki's "lib/tpl/" folder. Then select the
-    template in the Config Manager by adjusting the template option.
+    Install mnml-blog with DokuWiki's Extension Manager [1]. For a manual
+    installation, download the dated ZIP from
+    <https://github.com/foundata/dokuwiki-template-mnml-blog/releases>.
+    Choose "dokuwiki-template-mnml-blog-YYYY-MM-DD.zip" under Assets. Extract
+    it into "lib/tpl/" and select "mnml-blog" in Configuration Manager.
 
     Second step:
     For blogging, install BlogTNG [2] and enable its SQLite dependency.
@@ -67,17 +69,11 @@
 
   III. Customizing the template
 
-    In order to make updates of your installed "mnml-blog" template easy, follow
-    these hints for customizing the template:
-
-    - Place your files in "mnml-blog/user"
-      The place to store *all* user-defined, custom stuff is the
-      "mnml-blog/user" directory because your files will not be touched or
-      overwritten on template updates! So you normally can copy all new files
-      into "mnml-blog/" to update the template without loosing your changes.
-      Note: There are example files helping you modifying the template.
-            The are delivered with the ".dist" extensions. Just remove the
-            ".dist" extension to use them.
+    Keep site files in "lib/tpl/mnml-blog/user/". To start from an example,
+    copy it without the ".dist" suffix. For example, copy "screen.css.dist"
+    to "screen.css". If you already have a custom file, merge any changes
+    you need from the example. Back up "user/" and your DokuWiki configuration
+    before each upgrade.
 
     - Own logo
       If you want to replace the default logo showed in the upper left, simply
@@ -116,7 +112,7 @@
 
     - Own JavaScript
       To load additional JavaScript, create a "mnml-blog/user/user.js" file. You
-      can rename the "user.js.dist" to "user.js" as starting point (it contains
+      can copy "user.js.dist" to "user.js" as a starting point (it contains
       some examples and useful comments how to define your own JavaScript).
       ATTENTION: You have to activate the template option "mnmlblog_loaduserjs"
                  (->"Load 'mnml-blog/user/user.js'?") in the DokuWiki Config
